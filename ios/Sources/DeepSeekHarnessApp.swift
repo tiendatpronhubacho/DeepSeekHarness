@@ -35,7 +35,7 @@ struct ContentView: View {
             .navigationTitle("DeepSeekHarness")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItem(placement: .navigationBarTrailing) {
                     if activeURL != nil {
                         Button {
                             NotificationCenter.default.post(name: .reloadHarnessWebView, object: nil)
@@ -45,7 +45,7 @@ struct ContentView: View {
                         .accessibilityLabel("Tải lại")
                     }
                 }
-                ToolbarItem(placement: .topBarLeading) {
+                ToolbarItem(placement: .navigationBarLeading) {
                     if activeURL != nil {
                         Button("Máy chủ") { activeURL = nil }
                     }
