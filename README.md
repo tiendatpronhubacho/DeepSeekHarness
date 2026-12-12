@@ -33,6 +33,15 @@ You can optionally set a repository Actions variable named `BACKEND_URL`. If it 
 - https://github.com/deepseek-ai/deepseek-harness
 - https://deepseek-harness.github.io/deepseek-harness/
 
+
+## Full upstream source
+
+The complete upstream DeepSeek Harness repository is synchronized into `upstream/` by **Sync upstream DeepSeek Harness source**. Run it from the GitHub Actions tab using **Run workflow**. It also checks for upstream changes every Monday and commits updated source snapshots to `upstream/`.
+
+The upstream files are kept in a dedicated folder so their original directory layout, package manifests, documentation, and license files remain intact without overwriting this repository's iOS client, Render deployment files, or custom workflows.
+
+This is a source snapshot, not a fork relationship: the original upstream Git history is not copied. The upstream project remains the canonical source.
+
 ## Security
 
 Never commit model API keys, Render credentials, GitHub tokens, launch URLs, or private keys. Use Render Environment settings or GitHub Actions secrets/variables as appropriate.
