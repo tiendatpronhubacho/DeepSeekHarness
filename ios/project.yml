@@ -1,0 +1,28 @@
+name: DeepSeekHarness
+options:
+  bundleIdPrefix: com.tiendat
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    CODE_SIGN_STYLE: Manual
+    GENERATE_INFOPLIST_FILE: YES
+    INFOPLIST_KEY_CFBundleDisplayName: DeepSeekHarness
+    INFOPLIST_KEY_UILaunchScreen_Generation: YES
+    INFOPLIST_KEY_BackendBaseURL: "$(BACKEND_URL)"
+    BACKEND_URL: ""
+targets:
+  DeepSeekHarness:
+    type: application
+    platform: iOS
+    sources:
+      - path: Sources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tiendat.deepeekharness
+        PRODUCT_NAME: DeepSeekHarness
+        INFOPLIST_KEY_UIUserInterfaceStyle: Automatic
