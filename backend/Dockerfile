@@ -2,6 +2,8 @@ FROM node:24.22.3-bookworm-slim
 
 ENV NODE_ENV=production
 ENV PORT=10000
+# Keep V8's old-generation heap below Render Free's 512 MiB limit.
+ENV NODE_OPTIONS="--max-old-space-size=320 --max-semi-space-size=8"
 
 WORKDIR /app
 
