@@ -21,7 +21,8 @@ echo "Starting DeepSeek Harness on ${HOST_IP}:${PORT}"
 echo "Public origin: ${RENDER_EXTERNAL_URL}"
 echo "Trusted authority: ${RENDER_EXTERNAL_HOSTNAME}"
 
-exec npx --yes @deepseek-ai/dsh@latest web \
+# Pin the Developer Preview CLI version so a redeploy is reproducible.
+exec npx --yes @deepseek-ai/dsh@0.3.0-alpha.1 web \
   --no-open \
   --host "${HOST_IP}" \
   --port "${PORT}" \
