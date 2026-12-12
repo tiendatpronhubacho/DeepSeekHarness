@@ -1,36 +1,38 @@
 # DeepSeekHarness
 
-An iOS WebView client for the upstream DeepSeek Harness Web UI, backed by a remotely hosted DeepSeek Harness service.
+An unsigned iOS WebView client for the DeepSeek Harness Web UI, with its backend hosted separately on Render.
 
-## Architecture
+## Repository layout
 
-- **iOS:** SwiftUI shell + WKWebView. The app displays the upstream Web UI; it does not run Node.js or the agent runtime on the phone.
-- **Backend:** DeepSeek Harness runs on Render.
-- **Source of truth:** The upstream project remains at https://github.com/deepseek-ai/deepseek-harness. This repository contains only the deployment scaffold and iOS client.
+- `ios/`: SwiftUI + WKWebView client (iOS 16+), generated with XcodeGen.
+- `.github/workflows/build-ipa.yml`: macOS GitHub Actions workflow that builds and packages an unsigned IPA.
+- `backend/` and `render.yaml`: Render deployment scaffold for the upstream Harness CLI.
 
-## Project status
+## Build an IPA on GitHub
 
-This repository is being initialized in stages.
+1. Open the **Actions** tab in this repository.
+2. Select **Build DeepSeekHarness IPA**.
+3. Choose **Run workflow** and optionally enter the Render HTTPS URL.
+4. Wait for the job to finish successfully.
+5. Open the completed run and download the `DeepSeekHarness-unsigned-ipa` artifact.
+6. Extract the artifact ZIP to get `DeepSeekHarness-unsigned.ipa`, then import it into ESign and sign/install it.
 
-1. Backend deployment scaffold.
-2. Verify the Render service and its persistent-storage/authentication requirements.
-3. Add the SwiftUI/WKWebView iOS project.
-4. Add GitHub Actions to build an unsigned IPA for ESign.
+The workflow also runs automatically when files under `ios/` or the workflow itself change on `main`.
 
-## Important deployment notes
+You can optionally set a repository Actions variable named `BACKEND_URL`. If it is not set, enter the Render URL in the app's server settings screen. The app accepts HTTPS URLs only.
 
-DeepSeek Harness is in developer preview and may introduce compatibility-breaking changes. Pin a tested upstream release or commit before production use.
+## Architecture and important limitations
 
-The upstream Web UI uses a process-specific launch URL/token. Do not assume that loading the bare Render domain in WKWebView is sufficient. The iOS integration must obtain and handle the authenticated launch URL securely; do not commit that URL, API keys, or access tokens.
-
-The Render free plan is intended only for an initial connectivity experiment. It may spin down and its filesystem is ephemeral. Agent sessions, profiles, and uploaded data must not be treated as durable unless a persistent disk or external storage has been configured.
+- The iPhone app is a WebView shell. Node.js, the Harness CLI, and agent execution run on Render, not on the phone.
+- The app currently loads the configured backend root URL. The upstream Harness Web UI uses a process-specific authenticated launch URL; therefore the current Render scaffold is not yet a complete authenticated mobile bootstrap. A secure server-side bootstrap/session handoff must be implemented and tested before treating this as a working production client.
+- The Render free plan may spin down and has ephemeral storage. Do not assume sessions, profiles, or uploaded data are durable.
+- The upstream project is in developer preview. Pin and test upstream versions before upgrading.
 
 ## Upstream
 
-- Repository: https://github.com/deepseek-ai/deepseek-harness
-- Documentation: https://deepseek-harness.github.io/deepseek-harness/
-- License: the upstream repository currently declares MIT. Third-party dependencies retain their own licenses.
+- https://github.com/deepseek-ai/deepseek-harness
+- https://deepseek-harness.github.io/deepseek-harness/
 
-## Secrets
+## Security
 
-Never commit model API keys, Render credentials, GitHub tokens, launch URLs, or private keys. Configure secrets through Render's Environment settings or GitHub Actions secrets when needed.
+Never commit model API keys, Render credentials, GitHub tokens, launch URLs, or private keys. Use Render Environment settings or GitHub Actions secrets/variables as appropriate.
